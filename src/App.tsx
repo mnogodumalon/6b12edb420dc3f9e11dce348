@@ -19,6 +19,10 @@ const IntentFields = lazy(() => import('@/pages/IntentFields'));
 const IntentsAdmin = lazy(() => import('@/pages/IntentsAdmin'));
 const AppMap = lazy(() => import('@/pages/AppMap'));
 // <custom:imports>
+const IntentObjektErfassenPage = lazy(() => import('@/pages/intents/ObjektErfassenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentDoppelerfassungZuordnenPage = lazy(() => import('@/pages/intents/DoppelerfassungZuordnenPage'));
+const IntentObjektPruefenPage = lazy(() => import('@/pages/intents/ObjektPruefenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -108,6 +112,9 @@ export default function App() {
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 <Route path="verwaltung/oeffentliche-seiten/:slug/felder" element={<PublicPageFields />} />
                 {/* <custom:routes> */}
+                <Route path="intents/objekt-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentObjektErfassenPage /></Suspense>} />
+                <Route path="intents/doppelerfassung-zuordnen" element={<Suspense fallback={<DashboardSkeleton />}><IntentDoppelerfassungZuordnenPage /></Suspense>} />
+                <Route path="intents/objekt-pruefen" element={<Suspense fallback={<DashboardSkeleton />}><IntentObjektPruefenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
