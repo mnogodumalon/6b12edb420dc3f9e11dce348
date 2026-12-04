@@ -1,0 +1,582 @@
+{
+  "appgroup_id": "6b12edb420dc3f9e11dce348",
+  "appgroup_name": "Heimatdenkmäler Landkreis",
+  "apps": {
+    "baumeister_und_architekten": {
+      "app_id": "6b12eda5e8526df8811c4cc8",
+      "name": "Baumeister und Architekten",
+      "main": false,
+      "controls": {
+        "vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8/controls/vorname",
+          "identifier": "vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8/controls/nachname",
+          "identifier": "nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "lebensdaten": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8/controls/lebensdaten",
+          "identifier": "lebensdaten",
+          "label": "Lebensdaten oder Wirkungszeit",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "notiz": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8/controls/notiz",
+          "identifier": "notiz",
+          "label": "Kurznotiz",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "denkmalobjekte": {
+      "app_id": "6b12eda85a4dcb6b7315f777",
+      "name": "Denkmalobjekte",
+      "main": false,
+      "controls": {
+        "fuehrendes_objekt": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/fuehrendes_objekt",
+          "identifier": "fuehrendes_objekt",
+          "label": "Führendes Objekt bei Doppelerfassung",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Denkmalobjekte' with the id `6b12eda85a4dcb6b7315f777` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b12eda85a4dcb6b7315f777/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777",
+          "on_delete": null
+        },
+        "objektname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/objektname",
+          "identifier": "objektname",
+          "label": "Name",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "art": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/art",
+          "identifier": "art",
+          "label": "Art",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "baudenkmal": "Baudenkmal",
+            "wegkreuz": "Wegkreuz",
+            "grenzstein": "Grenzstein",
+            "sonstiges": "Sonstiges"
+          },
+          "lookup_items": {
+            "baudenkmal": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Baudenkmal",
+              "translations": null
+            },
+            "wegkreuz": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Wegkreuz",
+              "translations": null
+            },
+            "grenzstein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Grenzstein",
+              "translations": null
+            },
+            "sonstiges": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Sonstiges",
+              "translations": null
+            }
+          }
+        },
+        "epoche": {
+          "kind": "lookupchoicecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/epoche",
+          "identifier": "epoche",
+          "label": "Stilepoche",
+          "type": "lookup",
+          "subtype": "choice",
+          "fulltype": "lookup/choice",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as combined ajax powered search/single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "vorromanik": "Vorromanik",
+            "romanik": "Romanik",
+            "uebergangsstil": "Übergangsstil",
+            "fruehgotik": "Frühgotik",
+            "hochgotik": "Hochgotik",
+            "spaetgotik": "Spätgotik",
+            "fruehrenaissance": "Frührenaissance",
+            "renaissance": "Renaissance",
+            "spaetrenaissance": "Spätrenaissance",
+            "manierismus": "Manierismus",
+            "fruehbarock": "Frühbarock",
+            "barock": "Barock",
+            "spaetbarock": "Spätbarock",
+            "rokoko": "Rokoko",
+            "fruehklassizismus": "Frühklassizismus",
+            "klassizismus": "Klassizismus",
+            "biedermeier": "Biedermeier",
+            "romantik": "Romantik",
+            "historismus": "Historismus",
+            "neuromanik": "Neuromanik",
+            "neugotik": "Neugotik",
+            "neorenaissance": "Neorenaissance",
+            "neobarock": "Neobarock",
+            "gruenderzeit": "Gründerzeit",
+            "jugendstil": "Jugendstil",
+            "heimatstil": "Heimatstil",
+            "neue_sachlichkeit": "Neue Sachlichkeit",
+            "ns_architektur": "Nationalsozialistische Architektur",
+            "nachkriegsmoderne": "Nachkriegsmoderne",
+            "unbekannt": "Unbekannt"
+          },
+          "lookup_items": {
+            "vorromanik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Vorromanik",
+              "translations": null
+            },
+            "romanik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Romanik",
+              "translations": null
+            },
+            "uebergangsstil": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Übergangsstil",
+              "translations": null
+            },
+            "fruehgotik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frühgotik",
+              "translations": null
+            },
+            "hochgotik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Hochgotik",
+              "translations": null
+            },
+            "spaetgotik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Spätgotik",
+              "translations": null
+            },
+            "fruehrenaissance": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frührenaissance",
+              "translations": null
+            },
+            "renaissance": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Renaissance",
+              "translations": null
+            },
+            "spaetrenaissance": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Spätrenaissance",
+              "translations": null
+            },
+            "manierismus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Manierismus",
+              "translations": null
+            },
+            "fruehbarock": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frühbarock",
+              "translations": null
+            },
+            "barock": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Barock",
+              "translations": null
+            },
+            "spaetbarock": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Spätbarock",
+              "translations": null
+            },
+            "rokoko": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Rokoko",
+              "translations": null
+            },
+            "fruehklassizismus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frühklassizismus",
+              "translations": null
+            },
+            "klassizismus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Klassizismus",
+              "translations": null
+            },
+            "biedermeier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Biedermeier",
+              "translations": null
+            },
+            "romantik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Romantik",
+              "translations": null
+            },
+            "historismus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Historismus",
+              "translations": null
+            },
+            "neuromanik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neuromanik",
+              "translations": null
+            },
+            "neugotik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neugotik",
+              "translations": null
+            },
+            "neorenaissance": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neorenaissance",
+              "translations": null
+            },
+            "neobarock": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neobarock",
+              "translations": null
+            },
+            "gruenderzeit": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Gründerzeit",
+              "translations": null
+            },
+            "jugendstil": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Jugendstil",
+              "translations": null
+            },
+            "heimatstil": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Heimatstil",
+              "translations": null
+            },
+            "neue_sachlichkeit": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neue Sachlichkeit",
+              "translations": null
+            },
+            "ns_architektur": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nationalsozialistische Architektur",
+              "translations": null
+            },
+            "nachkriegsmoderne": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nachkriegsmoderne",
+              "translations": null
+            },
+            "unbekannt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unbekannt",
+              "translations": null
+            }
+          }
+        },
+        "gemeinde": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/gemeinde",
+          "identifier": "gemeinde",
+          "label": "Gemeinde",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "standort": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/standort",
+          "identifier": "standort",
+          "label": "Standortbeschreibung",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "geopos": {
+          "kind": "geocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/geopos",
+          "identifier": "geopos",
+          "label": "Position auf der Karte",
+          "type": "geo",
+          "subtype": null,
+          "fulltype": "geo",
+          "description": "A geographical location consisting of latitude, longitude and additional information (or `null`/`None`).\n\nThe field value will be an object with the keys `lat` (latitude as decimal degrees),\n`long` (longitude as decimal degrees) and `info` (additional information as a string).\n\nFor example: `{\"lat\": 51.313056, \"long\": -0.601944, \"info\": \"Woking, Woking Borough, Surrey, England\"}`.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "foto": {
+          "kind": "filecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/foto",
+          "identifier": "foto",
+          "label": "Foto",
+          "type": "file",
+          "subtype": null,
+          "fulltype": "file",
+          "description": "An uploaded file (or `null`/`None`).\n\nThe field value will be the URL to download the file in the form `https://my.living-apps.de/files/6b12eda85a4dcb6b7315f777/data/<record-id>/<control-identifier>/<internal-id>` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "baumeister_architekten": {
+          "kind": "multipleapplookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/baumeister_architekten",
+          "identifier": "baumeister_architekten",
+          "label": "Beteiligte Baumeister und Architekten",
+          "type": "multipleapplookup",
+          "subtype": "select",
+          "fulltype": "multipleapplookup/select",
+          "description": "Arbitrary number of referenced LivingApp records from the target lookup app 'Baumeister und Architekten' with the id `6b12eda5e8526df8811c4cc8`.\n\nThe field value will be a list of valid record URLs in the form `https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8/records/<record-id>`.\n\nWhen writing, either pass record URLs through exactly as this API returned them, or send the portable relative form `/apps/6b12eda5e8526df8811c4cc8/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as a multi-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": false,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b12eda5e8526df8811c4cc8",
+          "on_delete": null
+        },
+        "wikipedia_link": {
+          "kind": "urlcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/wikipedia_link",
+          "identifier": "wikipedia_link",
+          "label": "Wikipedia-Artikel",
+          "type": "string",
+          "subtype": "url",
+          "fulltype": "string/url",
+          "description": "An URL value according to RFC 3986 (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "letzte_pruefung": {
+          "kind": "datetimeminutecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/letzte_pruefung",
+          "identifier": "letzte_pruefung",
+          "label": "Zuletzt geprüft",
+          "type": "date",
+          "subtype": "datetimeminute",
+          "fulltype": "date/datetimeminute",
+          "description": "A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`).\n\nFor example: `2000-02-29T11:30`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "privatbesitz": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/privatbesitz",
+          "identifier": "privatbesitz",
+          "label": "Objekt ist in Privatbesitz",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "eigentuemer_zustimmung": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b12eda85a4dcb6b7315f777/controls/eigentuemer_zustimmung",
+          "identifier": "eigentuemer_zustimmung",
+          "label": "Eigentümer hat der Veröffentlichung zugestimmt",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Baumeister und Architekten",
+      "Denkmalobjekte"
+    ]
+  }
+}

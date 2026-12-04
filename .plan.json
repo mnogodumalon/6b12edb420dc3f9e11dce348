@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Heimatverein pflegt rund 2.400 Baudenkmäler, Wegkreuze und Grenzsteine mit Name, Art, Stilepoche, Gemeinde, Standort, Foto, beteiligten Baumeistern und Architekten aus der Personenliste, Wikipedia-Link und dem Datum der letzten Prüfung. Besucher ohne Anmeldung sehen eine öffentliche Karte mit allen Objekten, filterbar nach Epoche und Art, mit Suche nach Name und Gemeinde. Objekte in Privatbesitz erscheinen nur, wenn der Eigentümer zugestimmt hat. Doppelt erfasste Objekte erscheinen nur einmal, es zählt das führende Objekt.",
+    "outside_users": [
+      {
+        "who": "Besucher der Karte",
+        "does": "suchen und filtern Objekte nach Epoche, Art, Name und Gemeinde und sehen sie auf der Karte"
+      }
+    ],
+    "roles": [
+      "Vereinsmitglieder, die Objekte erfassen und pflegen",
+      "Besucher der öffentlichen Karte"
+    ],
+    "main_tasks": [
+      "Objekte erfassen und prüfen",
+      "Doppelte Erfassungen dem führenden Objekt zuordnen",
+      "Öffentliche Karte bereitstellen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vereinsmitglieder",
+        "role": "datenverarbeitung",
+        "apps": [
+          "denkmalobjekte",
+          "baumeister_und_architekten"
+        ]
+      },
+      {
+        "persona": "Vereinsvorstand",
+        "role": "administrator",
+        "apps": [
+          "denkmalobjekte",
+          "baumeister_und_architekten"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "objekt-erfassen",
+      "label": {
+        "de": "Objekt erfassen",
+        "en": "Record monument"
+      },
+      "description": "Ein neues Denkmalobjekt mit allen Angaben, Foto und den beteiligten Baumeistern und Architekten aus der Personenliste anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "denkmalobjekte",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "objektname": "user",
+            "art": "user",
+            "epoche": "user",
+            "gemeinde": "user",
+            "standort": "user",
+            "geopos": "user",
+            "foto": "user",
+            "baumeister_architekten": "picked",
+            "wikipedia_link": "user",
+            "privatbesitz": "user",
+            "eigentuemer_zustimmung": "user",
+            "letzte_pruefung": "derived:now"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `objekt-erfassen` — Objekt erfassen\nEin neues Denkmalobjekt mit allen Angaben, Foto und den beteiligten Baumeistern und Architekten aus der Personenliste anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useObjektErfassenFlow } from '@/lib/journey/flows/ObjektErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: baumeister_architekten), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Name, Art und Stilepoche angeben\n2. Gemeinde, Standortbeschreibung und Position auf der Karte erfassen\n3. Foto und Wikipedia-Link hinzufügen\n4. Beteiligte Baumeister und Architekten aus der Personenliste auswählen (auch mehrere)\n5. Angeben, ob das Objekt in Privatbesitz ist und ob der Eigentümer der Veröffentlichung zugestimmt hat\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `denkmalobjekte`:\n    - `objektname`: the user enters it (bind it through the layer: form.field/…)\n    - `art`: the user enters it (bind it through the layer: form.field/…)\n    - `epoche`: the user enters it (bind it through the layer: form.field/…)\n    - `gemeinde`: the user enters it (bind it through the layer: form.field/…)\n    - `standort`: the user enters it (bind it through the layer: form.field/…)\n    - `geopos`: the user enters it (bind it through the layer: form.field/…)\n    - `foto`: the user enters it (bind it through the layer: form.field/…)\n    - `baumeister_architekten`: from the record the user picks in this flow\n    - `wikipedia_link`: the user enters it (bind it through the layer: form.field/…)\n    - `privatbesitz`: the user enters it (bind it through the layer: form.field/…)\n    - `eigentuemer_zustimmung`: the user enters it (bind it through the layer: form.field/…)\n    - `letzte_pruefung`: derived: now() — set it in the plan step, never ask\n\n## Reads\n- `baumeister_und_architekten` columns vorname, nachname, lebensdaten\n\n## Success page\n- shows: `denkmalobjekte.objektname`, `denkmalobjekte.epoche`, `denkmalobjekte.gemeinde`\n- next flows to offer: `objekt-pruefen`\n\n## Never write these — another flow or a tool owns them\n- `denkmalobjekte.fuehrendes_objekt` (owner: intent `doppelerfassung-zuordnen`)\n"
+    },
+    {
+      "slug": "doppelerfassung-zuordnen",
+      "label": {
+        "de": "Doppelte Erfassung zuordnen",
+        "en": "Link duplicate entry"
+      },
+      "description": "Ein doppelt erfasstes Objekt seinem führenden Objekt zuordnen, damit es auf der Karte nur einmal erscheint.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "denkmalobjekte",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "fuehrendes_objekt": "picked"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `doppelerfassung-zuordnen` — Doppelte Erfassung zuordnen\nEin doppelt erfasstes Objekt seinem führenden Objekt zuordnen, damit es auf der Karte nur einmal erscheint.\n\n## Your hook — import it, never rebuild what it owns\n`import { useDoppelerfassungZuordnenFlow } from '@/lib/journey/flows/DoppelerfassungZuordnen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: fuehrendes_objekt), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `denkmalobjekte`: `{...flow.picks.denkmalobjekte.select} {...flow.pick('denkmalobjekte')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Das doppelt erfasste Objekt auswählen\n2. Das führende Objekt auswählen\n3. Zuordnung speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `denkmalobjekte`:\n    - `fuehrendes_objekt`: from the record the user picks in this flow\n\n## Reads\n- `denkmalobjekte` columns objektname, art, epoche, gemeinde\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Zuordnung zurücknehmen“ sets fuehrendes_objekt=\n- shows: `denkmalobjekte.objektname`, `denkmalobjekte.fuehrendes_objekt`\n\n## Never write these — another flow or a tool owns them\n- `denkmalobjekte.objektname` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.art` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.epoche` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.gemeinde` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.standort` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.geopos` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.foto` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.baumeister_architekten` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.wikipedia_link` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.privatbesitz` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.eigentuemer_zustimmung` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.letzte_pruefung` (owner: intent `objekt-erfassen`)\n"
+    },
+    {
+      "slug": "objekt-pruefen",
+      "label": {
+        "de": "Objekt prüfen",
+        "en": "Review monument"
+      },
+      "description": "Den Eintrag eines Objekts prüfen, Angaben zu Zustimmung und Link aktualisieren und den Prüfzeitpunkt festhalten.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "denkmalobjekte",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "wikipedia_link": "user:from_pick:denkmalobjekte.wikipedia_link",
+            "privatbesitz": "user:from_pick:denkmalobjekte.privatbesitz",
+            "eigentuemer_zustimmung": "user:from_pick:denkmalobjekte.eigentuemer_zustimmung",
+            "letzte_pruefung": "derived:now"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `objekt-pruefen` — Objekt prüfen\nDen Eintrag eines Objekts prüfen, Angaben zu Zustimmung und Link aktualisieren und den Prüfzeitpunkt festhalten.\n\n## Your hook — import it, never rebuild what it owns\n`import { useObjektPruefenFlow } from '@/lib/journey/flows/ObjektPruefen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `denkmalobjekte`: `{...flow.picks.denkmalobjekte.select} {...flow.pick('denkmalobjekte')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Ein lange nicht geprüftes Objekt auswählen\n2. Wikipedia-Link, Privatbesitz und Zustimmung des Eigentümers kontrollieren und ändern\n3. Prüfung bestätigen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `denkmalobjekte`:\n    - `wikipedia_link`: prefilled from the picked record's `denkmalobjekte.wikipedia_link` by the hook (a path follows each reference), the user may change it — bind it, never set it yourself\n    - `privatbesitz`: prefilled from the picked record's `denkmalobjekte.privatbesitz` by the hook (a path follows each reference), the user may change it — bind it, never set it yourself\n    - `eigentuemer_zustimmung`: prefilled from the picked record's `denkmalobjekte.eigentuemer_zustimmung` by the hook (a path follows each reference), the user may change it — bind it, never set it yourself\n    - `letzte_pruefung`: derived: now() — set it in the plan step, never ask\n\n## Reads\n- `denkmalobjekte` columns objektname, gemeinde, letzte_pruefung, privatbesitz, eigentuemer_zustimmung\n\n## Success page\n- shows: `denkmalobjekte.objektname`, `denkmalobjekte.letzte_pruefung`\n\n## Never write these — another flow or a tool owns them\n- `denkmalobjekte.objektname` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.art` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.epoche` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.gemeinde` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.standort` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.geopos` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.foto` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.baumeister_architekten` (owner: intent `objekt-erfassen`)\n- `denkmalobjekte.fuehrendes_objekt` (owner: intent `doppelerfassung-zuordnen`)\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "denkmalkarte",
+      "purpose": "Besucher sehen alle Denkmalobjekte auf einer Karte, filtern nach Epoche und Art und suchen nach Name und Gemeinde. Angezeigt werden nur führende Objekte, also keine Doppelerfassungen. Weil sich Filter nicht verschachteln lassen, erscheinen nur Objekte mit gesetzter Zustimmung des Eigentümers. Der Verein setzt die Zustimmung deshalb bei allen Objekten, die auf die Karte sollen.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "denkmalobjekte",
+          "columns": [
+            "objektname",
+            "art",
+            "epoche",
+            "gemeinde",
+            "standort",
+            "geopos",
+            "foto",
+            "wikipedia_link"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `denkmalkarte`\nBesucher sehen alle Denkmalobjekte auf einer Karte, filtern nach Epoche und Art und suchen nach Name und Gemeinde. Angezeigt werden nur führende Objekte, also keine Doppelerfassungen. Weil sich Filter nicht verschachteln lassen, erscheinen nur Objekte mit gesetzter Zustimmung des Eigentümers. Der Verein setzt die Zustimmung deshalb bei allen Objekten, die auf die Karte sollen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useDenkmalkartePage } from '@/lib/journey/pages/Denkmalkarte';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useDenkmalkartePage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- shows `denkmalobjekte` (`page.lists.denkmalobjekte.records`, columns `objektname`, `art`, `epoche`, `gemeinde`, `standort`, `geopos`, `foto`, `wikipedia_link`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "pruefung-erinnerung",
+      "purpose": "Wöchentlich eine Sammelmail an den Schlüsselinhaber mit der Anzahl und den Namen der Objekte, die seit über einem Jahr oder nie geprüft wurden. Schreibt keine Datensätze."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Objekte und Personenliste erfassen und bearbeiten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Suche nach Name und Gemeinde in der Verwaltung",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Übersicht, wie viele Objekte je Epoche oder Art",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "denkmalobjekte": {
+      "objektname": "intent:objekt-erfassen",
+      "art": "intent:objekt-erfassen",
+      "epoche": "intent:objekt-erfassen",
+      "gemeinde": "intent:objekt-erfassen",
+      "standort": "intent:objekt-erfassen",
+      "geopos": "intent:objekt-erfassen",
+      "foto": "intent:objekt-erfassen",
+      "baumeister_architekten": "intent:objekt-erfassen",
+      "wikipedia_link": "intent:objekt-pruefen",
+      "privatbesitz": "intent:objekt-pruefen",
+      "eigentuemer_zustimmung": "intent:objekt-pruefen",
+      "letzte_pruefung": "intent:objekt-pruefen",
+      "fuehrendes_objekt": "intent:doppelerfassung-zuordnen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Objekte, die lange nicht geprüft wurden",
+      "Objekte in Privatbesitz ohne Zustimmung des Eigentümers",
+      "Doppelt erfasste Objekte mit führendem Objekt"
+    ],
+    "hints": [
+      "Verteilung der Objekte nach Epoche und Art in der Verteilungsansicht der Liste"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

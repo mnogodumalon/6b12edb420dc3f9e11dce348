@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "en": {
+      "Alle {0} sind geprüft und stehen auf der Karte.": "All {0} are reviewed and shown on the map.",
+      "Alles geprüft — kein Objekt wartet auf eine neue Prüfung.": "All reviewed — no object is waiting for a new review.",
+      "Art": "Type",
+      "Doppelt erfasst": "Duplicate",
+      "Doppelte zuordnen": "Assign duplicates",
+      "Eigentümer-Zustimmung fehlt": "Owner consent missing",
+      "Epoche": "Era",
+      "Erfasse das erste Denkmal — Baudenkmal, Wegkreuz oder Grenzstein.": "Record the first monument — architectural monument, wayside cross or boundary stone.",
+      "Geprüft": "Reviewed",
+      "Keine Doppelerfassungen — jedes Objekt steht nur einmal auf der Karte.": "No duplicates — each object appears only once on the map.",
+      "Lange nicht geprüft": "Not reviewed for a long time",
+      "Name oder Gemeinde suchen": "Search name or municipality",
+      "Objekt erfassen": "Record object",
+      "Objekt prüfen": "Review object",
+      "Objekte nach Art": "Objects by type",
+      "Objekte nach Epoche": "Objects by era",
+      "Ohne Namen": "Unnamed",
+      "Prüfen": "Review",
+      "Zuerst prüfen": "Review first",
+      "Zuordnung ändern": "Change assignment",
+      "Zustimmung klären": "Clarify consent",
+      "führend:": "primary:",
+      "ist in Privatbesitz, der Eigentümer hat noch nicht zugestimmt — das Objekt bleibt auf der öffentlichen Karte verborgen.": "is privately owned, the owner has not yet consented — the object remains hidden on the public map.",
+      "noch nie geprüft": "never reviewed",
+      "sind in Privatbesitz, die Eigentümer haben noch nicht zugestimmt ({0} Objekte) — sie bleiben auf der öffentlichen Karte verborgen.": "are privately owned, the owners have not yet consented ({0} objects) — they remain hidden on the public map.",
+      "zuletzt geprüft {0}": "last reviewed {0}",
+      "{0} sollte bald wieder geprüft werden.": "{0} should be reviewed again soon.",
+      "{0} steht in Privatbesitz und wartet auf die Zustimmung des Eigentümers.": "{0} is privately owned and awaiting owner consent.",
+      "{0} wurde doppelt erfasst und zeigt auf ein führendes Objekt.": "{0} was recorded as a duplicate and points to a primary object."
+    }
+  },
+  "v": 1
+}

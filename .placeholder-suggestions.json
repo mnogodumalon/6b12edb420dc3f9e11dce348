@@ -1,0 +1,17 @@
+{
+  "BaumeisterUndArchitektenDialog.tsx": {
+    "vorname": "z. B. Balthasar",
+    "nachname": "z. B. Neumann",
+    "lebensdaten": "z. B. 1687–1753",
+    "notiz": "Wichtige Werke und Besonderheiten"
+  },
+  "DenkmalobjekteDialog.tsx": {
+    "fuehrendes_objekt": "Welches Objekt führt?",
+    "objektname": "z. B. Marienkapelle Eschenbach",
+    "gemeinde": "z. B. Eschenbach",
+    "standort": "Wo genau steht das Objekt?",
+    "baumeister_architekten": "Wer war beteiligt?",
+    "wikipedia_link": "z. B. https://de.wikipedia.org/wiki/...",
+    "letzte_pruefung": "Wann zuletzt geprüft?"
+  }
+}

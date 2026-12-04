@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Baumeister und Architekten": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und keine Defaults."
+    },
+    "Denkmalobjekte": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "letzte_pruefung"
+      ],
+      "computed_keys": [],
+      "reason": "Stammdaten ohne numerische Felder, daher keine Formeln."
+    }
+  }
+}
